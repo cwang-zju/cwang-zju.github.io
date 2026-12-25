@@ -105,14 +105,8 @@ author_profile: true
 <div class="member-grid">
 
   <div class="member-card">
-    <img src="/images/members/tianyi-wang.jpg" alt="Tianyi Wang">
-    <div class="member-name"><a href="https://scholar.google.com/citations?user=RFuhM2IAAAAJ&hl=en">Tianyi Wang</a></div>
-    <div class="member-role">PhD (2021–)</div>
-  </div>
-
-  <div class="member-card">
     <img src="/images/members/quan-kong.jpg" alt="Quan Kong">
-    <div class="member-name">Quan Kong</div>
+    <div class="member-name"><a href="https://scholar.google.com/citations?user=_Di4r0IAAAAJ&hl=zh-CN">Quan Kong</a></div>
     <div class="member-role">PhD (2023–)</div>
   </div>
 
@@ -125,6 +119,12 @@ author_profile: true
   <div class="member-card">
     <img src="/images/members/junchi-ma.jpg" alt="Junchi Ma">
     <div class="member-name">Junchi Ma</div>
+    <div class="member-role">PhD (2025–)</div>
+  </div>
+
+  <div class="member-card">
+    <img src="/images/members/jingqi-ji.jpg" alt="Jingqi Ji">
+    <div class="member-name"><a href="https://chingkei.cn/about/">Jingqi Ji</a></div>
     <div class="member-role">PhD (2025–)</div>
   </div>
 
@@ -153,12 +153,6 @@ author_profile: true
   </div>
 
   <div class="member-card">
-    <img src="/images/members/jingqi-ji.jpg" alt="Jingqi Ji">
-    <div class="member-name"><a href="https://chingkei.cn/about/">Jingqi Ji</a></div>
-    <div class="member-role">Master (2025–2028)</div>
-  </div>
-
-  <div class="member-card">
     <img src="/images/members/jie-xu.jpg" alt="Jie Xu">
     <div class="member-name">Jie Xu</div>
     <div class="member-role">Master (2026–2029)</div>
@@ -168,6 +162,12 @@ author_profile: true
     <img src="/images/members/xinkai-wang.jpg" alt="Xinkai Wang">
     <div class="member-name">Xinkai Wang</div>
     <div class="member-role">Master (2026–2029)</div>
+  </div>
+
+  <div class="member-card">
+    <img src="/images/members/tianci-cao.jpg" alt="Tianci Cao">
+    <div class="member-name">Tianci Cao</div>
+    <div class="member-role">Master (2027–2030)</div>
   </div>
 
 </div>
@@ -182,15 +182,21 @@ author_profile: true
 <div class="member-grid">
 
   <div class="member-card">
-    <img src="/images/members/yanru-xiao.jpg" alt="Yanru Xiao">
-    <div class="member-name"><a href="https://sites.google.com/view/yr-xiao">Yanru Xiao</a></div>
-    <div class="member-role">PhD (2017–2022)<br><a href="https://aws.amazon.com">Amazon Research, Chicago, IL, USA</a></div>
+    <img src="/images/members/tianyi-wang.jpg" alt="Tianyi Wang">
+    <div class="member-name"><a href="https://scholar.google.com/citations?user=RFuhM2IAAAAJ&hl=en">Tianyi Wang</a></div>
+    <div class="member-role">PhD (2021–2026)<br><a href="https://hunyuan.tencent.com">Tencent Hunyuan AI Lab, Shenzhen, China</a></div>
   </div>
 
   <div class="member-card">
     <img src="/images/members/zichen-wang.jpg" alt="Zichen Wang">
     <div class="member-name"><a href="mailto:withnorman@zju.edu.cn">Zichen Wang</a></div>
     <div class="member-role">PhD (2019–2025)<br><a href="https://www.cmri.com.cn">China Mobile Research Institute, Hangzhou, China</a></div>
+  </div>
+
+  <div class="member-card">
+    <img src="/images/members/yanru-xiao.jpg" alt="Yanru Xiao">
+    <div class="member-name"><a href="https://sites.google.com/view/yr-xiao">Yanru Xiao</a></div>
+    <div class="member-role">PhD (2017–2022)<br><a href="https://aws.amazon.com">Amazon Research, Chicago, IL, USA</a></div>
   </div>
 
 </div>
@@ -202,7 +208,7 @@ author_profile: true
   <div class="member-card">
     <img src="/images/members/zhaoqi-chen.jpg" alt="Zhaoqi Chen">
     <div class="member-name"><a href="https://github.com/KIKIENAO">Zhaoqi Chen</a></div>
-    <div class="member-role">Master (2023–2026)<br><a href="https://www.tencent.com">Tencent, Shenzhen, China</a></div>
+    <div class="member-role">Master (2023–2026)<br><a href="https://weixin.qq.com">Tencent Wechat Team, Guangzhou, China</a></div>
   </div>
 
 </div>
