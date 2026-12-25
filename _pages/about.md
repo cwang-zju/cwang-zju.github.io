@@ -116,6 +116,11 @@ He is the recipient of the NSF CRII Award in 2019 and NSF CAREER Award in 2021.
 </p>
 
 <div class="news-bar">
+  <span class="news-icon">🎉</span>
+  <p><strong>News:</strong> Difficulty-Aware Streaming for Real-Time VLAs Accepted at ICLR 2027 ! Congrats to Jingqi and Junchi !</p>
+</div>
+
+<div class="news-bar">
   <span class="news-icon">📢</span>
   <p><strong>News:</strong> System-Level LLM Attack Accepted at NeurIPS 2026 ! Congrats to Tianyi and Huawei !</p>
 </div>

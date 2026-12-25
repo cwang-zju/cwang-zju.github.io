@@ -133,6 +133,24 @@ You can also find my articles on <a href="{{site.author.googlescholar}}">my Goog
 
 <ul class="pub-list">
 <li>
+  <div class="pub-tag"><span class="pub-badge conf">ICLR 27</span></div>
+  <div class="pub-body"><p>
+DASH: Difficulty-Aware and Maturity-Oriented Streaming for Real-Time Flow-Based VLAs<br>
+Jingqi Ji, Junchi Ma, Chaojie Gu, Rong Gu, <strong>Cong Wang*</strong><br>
+<em>The International Conference on Learning Representations, San Francisco, CA, USA</em>
+  </p></div>
+</li>
+
+<li>
+  <div class="pub-tag"><span class="pub-badge conf">AAAI 27</span></div>
+  <div class="pub-body"><p>
+RAOHD: Action-Conditioned Retrieval for Budgeted LLM Heuristic Design<br>
+Yifei Sun, Yuanchao Shu, Shibo He, <strong>Cong Wang</strong>, Chaojie Gu<br>
+<em>The 41st Annual AAAI Conference on Artificial Intelligence, Montreal, Canada</em>
+  </p></div>
+</li>
+
+<li>
   <div class="pub-tag"><span class="pub-badge conf">NeurIPS 26</span></div>
   <div class="pub-body"><p>
 Rethinking Latency Denial-of-Service: Attack the LLM Serving Framework, Not the Model<br>

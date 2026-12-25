@@ -7,6 +7,7 @@
 
 import csv
 import curses
+import io
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -59,6 +60,12 @@ def print_header(text: str):
     print(colorize(text, Colors.BOLD + Colors.WHITE))
 
 PROJECT_ROOT = Path(__file__).parent.parent
+
+def ensure_within_project(file_path: Path) -> Path:
+    resolved = file_path.resolve()
+    if not resolved.is_relative_to(PROJECT_ROOT.resolve()):
+        raise ValueError(f"路径超出项目根目录: {file_path}")
+    return resolved
 TSV_FILES = {
     '1': ('books', PROJECT_ROOT / '_pages' / 'books.tsv'),
     '2': ('conference', PROJECT_ROOT / '_pages' / 'conference.tsv'),
@@ -116,6 +123,7 @@ def get_columns(file_path: Path) -> List[str]:
         return first_line.split('\t')
 
 def read_tsv(file_path: Path) -> tuple[List[Dict[str, str]], List[str]]:
+    file_path = ensure_within_project(file_path)
     columns = get_columns(file_path)
     if not file_path.exists() or file_path.stat().st_size == 0:
         return [], columns
@@ -126,11 +134,13 @@ def read_tsv(file_path: Path) -> tuple[List[Dict[str, str]], List[str]]:
         return list(reader), columns
 
 def write_tsv(file_path: Path, data: List[Dict[str, str]], columns: List[str]):
+    file_path = ensure_within_project(file_path)
     file_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(file_path, 'w', encoding='utf-8', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=columns, delimiter='\t', extrasaction='ignore')
-        writer.writeheader()
-        writer.writerows(data)
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=columns, delimiter='\t', extrasaction='ignore')
+    writer.writeheader()
+    writer.writerows(data)
+    file_path.write_text(buffer.getvalue(), encoding='utf-8', newline='')
 
 def get_input(prompt: str, default: str = '', required: bool = True, validator=None) -> str:
     while True:

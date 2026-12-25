@@ -6,6 +6,7 @@
 """
 
 import csv
+import io
 import os
 import sys
 from pathlib import Path
@@ -70,6 +71,14 @@ def print_header(text: str):
 
 # 项目根目录
 PROJECT_ROOT = Path(__file__).parent.parent
+
+def ensure_within_project(file_path: Path) -> Path:
+    """规范化路径并确保其位于项目根目录内，防止路径穿越"""
+    resolved = file_path.resolve()
+    if not resolved.is_relative_to(PROJECT_ROOT.resolve()):
+        raise ValueError(f"路径超出项目根目录: {file_path}")
+    return resolved
+
 TSV_FILES = {
     '1': ('books', PROJECT_ROOT / '_pages' / 'books.tsv'),
     '2': ('conference', PROJECT_ROOT / '_pages' / 'conference.tsv'),
@@ -161,6 +170,7 @@ def get_columns(file_path: Path) -> List[str]:
 
 def read_tsv(file_path: Path) -> tuple[List[Dict[str, str]], List[str]]:
     """读取 TSV 文件，返回数据和列名"""
+    file_path = ensure_within_project(file_path)
     columns = get_columns(file_path)
     
     if not file_path.exists() or file_path.stat().st_size == 0:
@@ -175,13 +185,16 @@ def read_tsv(file_path: Path) -> tuple[List[Dict[str, str]], List[str]]:
 
 def write_tsv(file_path: Path, data: List[Dict[str, str]], columns: List[str]):
     """写入 TSV 文件"""
+    # 防止路径穿越：规范化并确保路径在项目根目录内
+    file_path = ensure_within_project(file_path)
     # 确保目录存在
     file_path.parent.mkdir(parents=True, exist_ok=True)
-    
-    with open(file_path, 'w', encoding='utf-8', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=columns, delimiter='\t', extrasaction='ignore')
-        writer.writeheader()
-        writer.writerows(data)
+
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=columns, delimiter='\t', extrasaction='ignore')
+    writer.writeheader()
+    writer.writerows(data)
+    file_path.write_text(buffer.getvalue(), encoding='utf-8', newline='')
 
 def get_input(prompt: str, default: str = '', required: bool = True, validator=None) -> str:
     """获取用户输入并进行验证"""
